@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --app-surface: #fafafa;
+  --app-surface-elevated: #ffffff;
+  --app-surface-subtle: #f4f4f5;
+  --app-surface-input: #ffffff;
+  --app-border-subtle: #e4e4e7;
+  --app-border-strong: #d4d4d8;
+  --app-ink: #18181b;
+  --app-ink-muted: #52525b;
+  --app-ink-subtle: #6b6b74;
+  --app-info: #075985;
+  --app-success: #065f46;
+  --app-warning: #92400e;
+  --app-error: #b91c1c;
+  color-scheme: light;
+}
+
+.dark {
+  --app-surface: #0a0a0a;
+  --app-surface-elevated: #141414;
+  --app-surface-subtle: #1f1f23;
+  --app-surface-input: #0a0a0a;
+  --app-border-subtle: #27272a;
+  --app-border-strong: #3f3f46;
+  --app-ink: #f4f4f5;
+  --app-ink-muted: #a1a1aa;
+  --app-ink-subtle: #8b8b95;
+  --app-info: #bae6fd;
+  --app-success: #a7f3d0;
+  --app-warning: #fde68a;
+  --app-error: #fecaca;
+  color-scheme: dark;
+}
+
+@utility accent-uid {
+  --app-accent: #18181b;
+  --app-accent-hover: #27272a;
+  --app-accent-ink: #fafafa;
+  &:where(.dark) {
+    --app-accent: #f4f4f5;
+    --app-accent-hover: #e4e4e7;
+    --app-accent-ink: #0a0a0a;
+  }
+}
+
+@utility accent-oid {
+  --app-accent: #0f766e;
+  --app-accent-hover: #115e59;
+  --app-accent-ink: #fafafa;
+  &:where(.dark) {
+    --app-accent: #2dd4bf;
+    --app-accent-hover: #5eead4;
+    --app-accent-ink: #0a0a0a;
+  }
+}
+
+@theme inline {
+  --color-surface: var(--app-surface);
+  --color-surface-elevated: var(--app-surface-elevated);
+  --color-surface-subtle: var(--app-surface-subtle);
+  --color-surface-input: var(--app-surface-input);
+  --color-border-subtle: var(--app-border-subtle);
+  --color-border-strong: var(--app-border-strong);
+  --color-ink: var(--app-ink);
+  --color-ink-muted: var(--app-ink-muted);
+  --color-ink-subtle: var(--app-ink-subtle);
+  --color-accent: var(--app-accent);
+  --color-accent-hover: var(--app-accent-hover);
+  --color-accent-ink: var(--app-accent-ink);
+  --color-info: var(--app-info);
+  --color-success: var(--app-success);
+  --color-warning: var(--app-warning);
+  --color-error: var(--app-error);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--app-border-strong);
+    outline-offset: 2px;
+  }
+}

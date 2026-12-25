@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es" class="accent-uid">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CID · Catálogo del tema</title>
+    <link rel="stylesheet" href="./theme.css" />
+  </head>
+  <body class="min-h-screen bg-surface text-ink antialiased transition-colors">
+    <main class="mx-auto max-w-4xl space-y-8 px-4 py-8 sm:px-6">
+      <header class="flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle pb-6">
+        <div class="space-y-1">
+          <h1 class="text-2xl font-semibold tracking-tight text-ink">CID</h1>
+          <p class="text-sm text-ink-muted">
+            Catálogo de colores, tipografía y acentos del tema común.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div
+            role="group"
+            aria-label="Selector de acento"
+            class="inline-flex rounded-lg border border-border-subtle bg-surface-subtle p-1 text-xs font-medium"
+          >
+            <button
+              type="button"
+              data-accent="accent-uid"
+              aria-pressed="true"
+              class="rounded-md bg-surface-elevated px-3 py-1.5 text-ink shadow-xs transition"
+            >
+              UID
+            </button>
+            <button
+              type="button"
+              data-accent="accent-oid"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-ink-muted transition hover:text-ink"
+            >
+              OID
+            </button>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Selector de modo"
+            class="inline-flex rounded-lg border border-border-subtle bg-surface-subtle p-1 text-xs font-medium"
+          >
+            <button
+              type="button"
+              data-mode="light"
+              aria-pressed="true"
+              class="rounded-md bg-surface-elevated px-3 py-1.5 text-ink shadow-xs transition"
+            >
+              Claro
+            </button>
+            <button
+              type="button"
+              data-mode="dark"
+              aria-pressed="false"
+              class="rounded-md px-3 py-1.5 text-ink-muted transition hover:text-ink"
+            >
+              Oscuro
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section class="space-y-3">
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-ink-muted">
+          Fondos
+        </h2>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="space-y-2 rounded-xl border border-border-subtle bg-surface p-4">
+            <p class="font-mono text-xs text-ink">bg-surface</p>
+            <p class="text-xs text-ink-subtle">Fondo principal</p>
+          </div>
+          <div class="space-y-2 rounded-xl border border-border-subtle bg-surface-elevated p-4">
+            <p class="font-mono text-xs text-ink">bg-surface-elevated</p>
+            <p class="text-xs text-ink-subtle">Tarjetas y paneles</p>
+          </div>
+          <div class="space-y-2 rounded-xl border border-border-subtle bg-surface-subtle p-4">
+            <p class="font-mono text-xs text-ink">bg-surface-subtle</p>
+            <p class="text-xs text-ink-subtle">Recuadros suaves</p>
+          </div>
+          <div class="space-y-2 rounded-xl border border-border-strong bg-surface-input p-4">
+            <p class="font-mono text-xs text-ink">bg-surface-input</p>
+            <p class="text-xs text-ink-subtle">Campos de entrada</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-ink-muted">
+          Bordes
+        </h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border-2 border-border-subtle bg-surface-elevated p-4">
+            <p class="font-mono text-xs text-ink">border-border-subtle</p>
+            <p class="mt-1 text-xs text-ink-muted">Separadores y tarjetas</p>
+          </div>
+          <div class="rounded-xl border-2 border-border-strong bg-surface-elevated p-4">
+            <p class="font-mono text-xs text-ink">border-border-strong</p>
+            <p class="mt-1 text-xs text-ink-muted">Controles y foco</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-ink-muted">
+          Textos
+        </h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="space-y-2 rounded-xl border border-border-subtle bg-surface-elevated p-4">
+            <p class="text-sm font-medium text-ink">
+              text-ink · Texto principal sobre fondo elevado
+            </p>
+            <p class="text-sm text-ink-muted">
+              text-ink-muted · Texto secundario y descripciones
+            </p>
+            <p class="text-sm text-ink-subtle">
+              text-ink-subtle · Ayudas y metadatos con contraste ≥ 4,5
+            </p>
+          </div>
+          <div class="space-y-2 rounded-xl border border-border-subtle bg-surface-subtle p-4">
+            <p class="text-sm font-medium text-ink">
+              text-ink · Texto principal sobre fondo suave
+            </p>
+            <p class="text-sm text-ink-muted">
+              text-ink-muted · Texto secundario sobre fondo suave
+            </p>
+            <p class="text-sm text-ink-subtle">
+              text-ink-subtle · Texto tenue sobre fondo suave
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-ink-muted">
+          Acento activo
+        </h2>
+        <div class="flex flex-wrap items-center gap-4 rounded-xl border border-border-subtle bg-surface-elevated p-5">
+          <button
+            type="button"
+            class="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-ink transition hover:bg-accent-hover"
+          >
+            Acción principal
+          </button>
+          <div class="space-y-0.5 text-xs">
+            <p class="font-mono text-ink">
+              bg-accent · hover:bg-accent-hover · text-accent-ink
+            </p>
+            <p class="text-ink-subtle">
+              Clase activa en &lt;html&gt;: <span id="active-accent" class="font-mono text-ink">accent-uid</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-ink-muted">
+          Colores de estado
+        </h2>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="space-y-1 rounded-xl border border-border-subtle bg-surface-elevated p-4">
+            <p class="font-mono text-xs font-semibold text-info">text-info</p>
+            <p class="text-xs text-info">Información relevante</p>
+          </div>
+          <div class="space-y-1 rounded-xl border border-border-subtle bg-surface-elevated p-4">
+            <p class="font-mono text-xs font-semibold text-success">text-success</p>
+            <p class="text-xs text-success">Cambio guardado</p>
+          </div>
+          <div class="space-y-1 rounded-xl border border-border-subtle bg-surface-elevated p-4">
+            <p class="font-mono text-xs font-semibold text-warning">text-warning</p>
+            <p class="text-xs text-warning">Atención requerida</p>
+          </div>
+          <div class="space-y-1 rounded-xl border border-border-subtle bg-surface-elevated p-4">
+            <p class="font-mono text-xs font-semibold text-error">text-error</p>
+            <p class="text-xs text-error">Error de validación</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var accentLabel = document.getElementById("active-accent");
+        var accentButtons = document.querySelectorAll("[data-accent]");
+        var modeButtons = document.querySelectorAll("[data-mode]");
+        var activeClass = "rounded-md bg-surface-elevated px-3 py-1.5 text-ink shadow-xs transition";
+        var idleClass = "rounded-md px-3 py-1.5 text-ink-muted transition hover:text-ink";
+
+        function setAccent(next) {
+          root.classList.remove("accent-uid", "accent-oid");
+          root.classList.add(next);
+          if (accentLabel) accentLabel.textContent = next;
+          accentButtons.forEach(function (btn) {
+            var selected = btn.getAttribute("data-accent") === next;
+            btn.setAttribute("aria-pressed", String(selected));
+            btn.className = selected ? activeClass : idleClass;
+          });
+        }
+
+        function setMode(mode) {
+          var isDark = mode === "dark";
+          root.classList.toggle("dark", isDark);
+          root.style.colorScheme = isDark ? "dark" : "light";
+          modeButtons.forEach(function (btn) {
+            var selected = btn.getAttribute("data-mode") === mode;
+            btn.setAttribute("aria-pressed", String(selected));
+            btn.className = selected ? activeClass : idleClass;
+          });
+        }
+
+        accentButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setAccent(btn.getAttribute("data-accent"));
+          });
+        });
+
+        modeButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setMode(btn.getAttribute("data-mode"));
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
