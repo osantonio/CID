@@ -143,7 +143,7 @@ export function Navbar({
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-navbar-ink/15 bg-navbar text-navbar-ink">
+    <header className="sticky top-0 z-30 border-b border-navbar-ink/15 bg-navbar text-navbar-ink dark:border-b-0">
       <nav
         aria-label="Navegación principal"
         className="mx-auto flex h-12 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6"
