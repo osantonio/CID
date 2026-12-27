@@ -1,6 +1,6 @@
 {
   "name": "cid",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "exports": {
     "./theme.css": "./theme.css",

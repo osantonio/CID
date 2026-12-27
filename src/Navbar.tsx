@@ -61,7 +61,7 @@ function ChevronDownIcon({ open }: { open: boolean }) {
       strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`h-3.5 w-3.5 text-accent-ink transition-transform ${open ? "rotate-180" : ""}`}
+      className={`h-3.5 w-3.5 text-navbar-ink transition-transform ${open ? "rotate-180" : ""}`}
       aria-hidden="true"
     >
       <path d="m5 7.5 5 5 5-5" />
@@ -91,9 +91,9 @@ function defaultRenderLink({
 }
 
 const GHOST_BTN_CLASS =
-  "rounded px-2.5 py-1 text-xs font-medium text-accent-ink transition hover:bg-accent-ink/15 sm:px-3 sm:text-sm";
+  "rounded px-2.5 py-1 text-xs font-medium text-navbar-ink transition hover:bg-navbar-ink/15 sm:px-3 sm:text-sm";
 const PRIMARY_BTN_CLASS =
-  "rounded bg-accent-ink px-2.5 py-1 text-xs font-medium text-accent transition hover:opacity-90 sm:px-3 sm:text-sm";
+  "rounded bg-navbar-ink px-2.5 py-1 text-xs font-medium text-navbar transition hover:opacity-90 sm:px-3 sm:text-sm";
 const MENU_ITEM_CLASS =
   "block w-full rounded px-3 py-2 text-left text-sm text-ink transition hover:bg-surface-subtle";
 
@@ -143,7 +143,7 @@ export function Navbar({
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-accent-ink/15 bg-accent text-accent-ink">
+    <header className="sticky top-0 z-30 border-b border-navbar-ink/15 bg-navbar text-navbar-ink">
       <nav
         aria-label="Navegación principal"
         className="mx-auto flex h-12 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6"
@@ -151,11 +151,11 @@ export function Navbar({
         {renderLink({
           href: homeHref,
           className:
-            "inline-flex shrink-0 items-center gap-2 rounded-sm text-base font-semibold tracking-tight text-accent-ink",
+            "inline-flex shrink-0 items-center gap-2 rounded-sm text-base font-semibold tracking-tight text-navbar-ink",
           children: (
             <>
               <span
-                className="h-2 w-2 shrink-0 rounded-full bg-accent-ink"
+                className="h-2 w-2 shrink-0 rounded-full bg-navbar-ink"
                 aria-hidden="true"
               />
               <span>{siteName}</span>
@@ -165,11 +165,11 @@ export function Navbar({
 
         {status === "loading" ? (
           <div
-            className="h-7 w-12 rounded-full bg-accent-ink/20"
+            className="h-7 w-12 rounded-full bg-navbar-ink/20"
             aria-hidden="true"
           />
         ) : status === "unavailable" ? (
-          <span className="shrink-0 text-xs text-accent-ink/80">
+          <span className="shrink-0 text-xs text-navbar-ink/80">
             {unavailableLabel}
           </span>
         ) : status === "authenticated" && user ? (
@@ -185,8 +185,8 @@ export function Navbar({
                           href: item.href,
                           "aria-current": isActive ? "page" : undefined,
                           className: isActive
-                            ? "inline-flex h-full items-center border-b-2 border-accent-ink text-sm font-medium text-accent-ink"
-                            : "inline-flex h-full items-center border-b-2 border-transparent text-sm text-accent-ink/75 transition hover:text-accent-ink",
+                            ? "inline-flex h-full items-center border-b-2 border-navbar-ink text-sm font-medium text-navbar-ink"
+                            : "inline-flex h-full items-center border-b-2 border-transparent text-sm text-navbar-ink/75 transition hover:text-navbar-ink",
                           children: item.label,
                         })}
                       </Fragment>
@@ -194,7 +194,7 @@ export function Navbar({
                   })}
                 </div>
                 <span
-                  className="hidden h-4 w-px bg-accent-ink/25 sm:block"
+                  className="hidden h-4 w-px bg-navbar-ink/25 sm:block"
                   aria-hidden="true"
                 />
               </>
@@ -207,9 +207,9 @@ export function Navbar({
                 aria-expanded={menuOpen}
                 aria-haspopup="menu"
                 onClick={() => setMenuOpen((open) => !open)}
-                className="inline-flex items-center gap-1 rounded-full bg-accent-ink/15 p-0.5 pr-1.5 transition hover:bg-accent-ink/25"
+                className="inline-flex items-center gap-1 rounded-full bg-navbar-ink/15 p-0.5 pr-1.5 transition hover:bg-navbar-ink/25"
               >
-                <span className="flex h-6 w-6 items-center justify-center overflow-hidden rounded-full bg-accent-ink text-xs font-semibold text-accent">
+                <span className="flex h-6 w-6 items-center justify-center overflow-hidden rounded-full bg-navbar-ink text-xs font-semibold text-navbar">
                   {user.avatarUrl ? (
                     <img
                       src={user.avatarUrl}

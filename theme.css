@@ -53,6 +53,8 @@
   --app-accent: #18181b;
   --app-accent-hover: #27272a;
   --app-accent-ink: #fafafa;
+  --app-navbar: #18181b;
+  --app-navbar-ink: #fafafa;
   &:where(.dark) {
     --app-accent: #f4f4f5;
     --app-accent-hover: #e4e4e7;
@@ -61,14 +63,11 @@
 }
 
 @utility accent-oid {
-  --app-accent: #0f766e;
-  --app-accent-hover: #115e59;
+  --app-accent: #1e3a5f;
+  --app-accent-hover: #172c48;
   --app-accent-ink: #fafafa;
-  &:where(.dark) {
-    --app-accent: #2dd4bf;
-    --app-accent-hover: #5eead4;
-    --app-accent-ink: #0a0a0a;
-  }
+  --app-navbar: #1e3a5f;
+  --app-navbar-ink: #fafafa;
 }
 
 @theme inline {
@@ -84,6 +83,8 @@
   --color-accent: var(--app-accent);
   --color-accent-hover: var(--app-accent-hover);
   --color-accent-ink: var(--app-accent-ink);
+  --color-navbar: var(--app-navbar);
+  --color-navbar-ink: var(--app-navbar-ink);
   --color-info: var(--app-info);
   --color-success: var(--app-success);
   --color-warning: var(--app-warning);
