@@ -1,12 +1,14 @@
 {
   "name": "cid",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "exports": {
-    "./theme.css": "./theme.css"
+    "./theme.css": "./theme.css",
+    "./navbar": "./src/Navbar.tsx"
   },
   "files": [
-    "theme.css"
+    "theme.css",
+    "src"
   ],
   "scripts": {
     "catalogo": "bun catalogo.html"
@@ -15,9 +17,11 @@
     "@fontsource-variable/inter": "5.3.2"
   },
   "peerDependencies": {
+    "react": "^19.3.1",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@types/react": "^19.3.4",
     "bun-plugin-tailwind": "0.1.2",
     "tailwindcss": "4.3.5"
   }
