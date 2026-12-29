@@ -11,6 +11,13 @@
    - Verificación: etiquetas `v1.1.0` a `v1.2.1` publicadas y `<Navbar />` adoptado en `UID` y `OID`.
    - Verificado: commits `5ce121a` (`v1.1.0`), `f41ed25` (`v1.2.0`) y `edf51fc` (`v1.2.1`, 2026-12-27), verificado en `OID Plan 1.1.9`.
 
+### 1.2. Tema en navegador y pie compartido
+
+- [ ] 1.2.1 Extraer la lógica de tema en navegador (`cid/theme`: `light`/`dark`/`system`, `localStorage`, `prefers-color-scheme` y clase `dark`), hoy duplicada con 12 líneas de diferencia entre `UID` y `OID`, con pruebas unitarias y adopción en `UID` y `OID`.
+   - Verificación: `bunx tsc --noEmit` (0 errores), `bun test` en verde en `CID`, `UID` y `OID`, y cambio de tema claro/oscuro/sistema verificado en navegador en ambas apps.
+- [ ] 1.2.2 Extraer `<Footer />` y el selector segmentado de tema (`cid/footer`, componente React puro por props, mismo patrón que `<Navbar />`), hoy duplicados entre `UID` y `OID`, y adoptarlos en ambas apps.
+   - Verificación: `bunx tsc --noEmit` (0 errores), `bun test` en verde (incluyendo aislamiento de acento CSS) y pie idéntico al actual en escritorio y móvil, claro y oscuro, en `UID` y `OID`.
+
 ## 2. Utilidades compartidas de servidor
 
 ### 2.1. Peers opcionales y módulos `cid/server/*` (`D-9.4`)
@@ -22,3 +29,21 @@
    - Verificación: `bunx tsc --noEmit` (0 errores), `bun test` en verde (incluyendo la prueba de aislamiento de CSS en `src/server`), instalación limpia de `v1.3.0` sin React con los cinco módulos importables y etiqueta `v1.3.0` publicada en GitHub.
    - Verificado (2026-12-28): commit `826159a` (`v1.3.0`). `bunx tsc --noEmit` → 0 errores; `bun test` → 30 pruebas en verde, y la de CSS falla sin `@source not`; `bun install` de `github:osantonio/CID#v1.3.0` en un consumidor limpio con caché vacía → exit `0`, sin avisos ni `react`, con los cinco módulos importados y ejecutados.
    - Decisiones: `D-9.5` (caché de sesión en su módulo), `D-9.6` (variables de entorno técnicas) y `D-6.6` (reintento del aviso de cierre de sesión).
+
+### 2.2. Migrador SQL y documentación por capas
+
+- [ ] 2.2.1 Extraer el migrador SQL (`cid/server/migrator`, hoy copia exacta de 84 líneas con 0 diferencias entre `UID` y `OID`, y helper opcional `cid/server/db`), con pruebas unitarias y adopción en `UID` y `OID`.
+   - Verificación: `bunx tsc --noEmit` (0 errores), `bun test` en verde en `CID`, `UID` y `OID` (repetir migración sin error y rechazar migración alterada), y cero copias locales del migrador en `UID` ni `OID`.
+- [ ] 2.2.2 Documentar en `CID/README.md` y `CID/.agents/docs/proyecto.md` la separación en 3 capas (`UI común`, `servidor transversal` `cid/server/*` y `kit de app propia` `cid/own-app/*`), sus reglas de dependencias y el aislamiento de `@source` en `theme.css`.
+   - Verificación: `README.md` y `proyecto.md` describen las 3 capas, sus sub-exports y qué no debe entrar en cada una, y la prueba de aislamiento CSS sigue en verde.
+
+## 3. Kit de app propia (OID y apps futuras)
+
+### 3.1. Conector de servidor y UI de app propia
+
+Planeado desde ya para ordenar la arquitectura por capas. Se ejecuta cuando nazca la App 3 (o por orden explícita del usuario) para validar el contrato sobre dos apps propias reales (`OID` + App 3).
+
+- [ ] 3.1.1 Extraer el núcleo de servidor para apps propias (`cid/own-app/server/*`): `session-cache` completo (con `theme`, `avatarUrl`, `renewedCookie` y `forgetUser`), `session-cookie`, `auid-client`, `uid-client`, `service-request`, `uid-sign-in-flow`, `session-guard` y lógica compartida de `auth-routes`, `theme-routes` y `deletion-routes`.
+   - Verificación: `bunx tsc --noEmit` (0 errores), `bun test` en verde en `CID`, `OID` y la nueva app propia, sin importar `elysia` como dependencia obligatoria en `CID` y sin filtrar nada privado ni URLs internas (`D-9.4`).
+- [ ] 3.1.2 Extraer las piezas de frontend repetibles en toda app propia (`cid/own-app/web/*`): `GoogleSignInButton`, `UidSignInButton`, `account-theme` y utilidades de `auth-api` (incluyendo `shouldInvalidateSessionOnFocus`).
+   - Verificación: `bunx tsc --noEmit` (0 errores), `bun test` en verde en `CID`, `OID` y la nueva app propia, y aislamiento de acento CSS verificado.
