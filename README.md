@@ -30,6 +30,26 @@ Luego ejecuta `bun install`.
 
 2. Elige la clase de acento correspondiente en `<html>` (`accent-uid` o `accent-oid`). El modo oscuro se activa añadiendo la clase `dark` a `<html>`.
 
+## Utilidades compartidas de servidor
+
+CID exporta módulos TypeScript puros sobre APIs nativas de Bun y Node, sin dependencias de frameworks HTTP ni de React:
+
+- `cid/server/secret`: `matchesSecret` (comparación SHA-256 en tiempo constante).
+- `cid/server/client-context`: `readClientContext`, `ClientContext` y `ClientIpSource`.
+- `cid/server/env`: `isProduction`, `getRequiredEnv`, `getRequiredPort` (`PORT` es obligatorio, sin valor por defecto), `getDatabaseUrl`, `parseHttpUrl`, `getClientIpHeader`, `getOptionalServiceKey` y `MIN_SERVICE_KEY_LENGTH`.
+- `cid/server/session-cache`: `DEFAULT_SESSION_CACHE_TTL_MS` (`300_000`) y `hashCookieValue`.
+- `cid/server/internal-logout`: `INTERNAL_LOGOUT_PATH`, `LOGOUT_SERVICE_KEY_HEADER`, `DEFAULT_LOGOUT_TIMEOUT_MS`, `sendInternalLogout` y `readInternalLogout`.
+
+```ts
+import { matchesSecret } from "cid/server/secret";
+import { readClientContext } from "cid/server/client-context";
+import { getRequiredPort } from "cid/server/env";
+import { DEFAULT_SESSION_CACHE_TTL_MS, hashCookieValue } from "cid/server/session-cache";
+import { sendInternalLogout, readInternalLogout } from "cid/server/internal-logout";
+```
+
+**Aviso:** CID es público en GitHub (`D-9.4`). No agregues claves, tokens, datos privados ni direcciones internas en ninguno de sus módulos.
+
 ## Catálogo local
 
 Para revisar los colores, textos, acentos y modos en el navegador:
