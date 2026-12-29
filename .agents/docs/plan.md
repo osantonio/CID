@@ -13,9 +13,10 @@
 
 ## 2. Utilidades compartidas de servidor
 
-### 2.1. CID privado y módulos `cid/server/*`
+### 2.1. Peers opcionales y módulos `cid/server/*` (`D-9.4`)
 
-- [ ] 2.1.1 Marcar `react` y `tailwindcss` como `peerDependenciesMeta` opcionales en `package.json`, pasar el repositorio de `CID` a privado en GitHub y verificar que Dokploy/Railpack descarga `github:osantonio/CID#v...` con `bun install` (`D-9.3`).
-   - Verificación: `bun install` limpio en `AUID` (sin React ni Tailwind) y build real exitoso en Dokploy con el repositorio privado.
-- [ ] 2.1.2 Añadir `cid/server/secret`, `cid/server/client-context`, `cid/server/env` y `cid/server/internal-logout` (más `DEFAULT_SESSION_CACHE_TTL_MS = 300_000` y `hashCookieValue`) con pruebas unitarias en `CID/tests/`, y publicar una nueva etiqueta para `AUID Plan 5.3.3`, `UID Plan 9.3.2` y `OID Plan 1.2.2` (`D-9.3`).
+- [x] 2.1.1 Marcar `react` y `tailwindcss` como `peerDependenciesMeta` opcionales en `package.json`, mantener `CID` público en GitHub (`D-9.4`, sustituyendo a `D-9.3`), publicar la etiqueta `v1.2.2` y verificar `bun install` limpio desde `github:osantonio/CID#v1.2.2` y en Dokploy/Railpack (`UID`).
+   - Verificación: `bun install` limpio sin errores ni avisos en un consumidor sin React (`node_modules/react` ausente; se acepta `tailwindcss@4.3.5` por `devDependencies` de `catalogo`, sin subdependencias ni carga en runtime), etiqueta `v1.2.2` publicada en `osantonio/CID` y build real exitoso en Dokploy (`UID`).
+   - Verificado (2026-12-28): commits `e413458` (`v1.2.2`) y `563862d` de `UID`. `bun install` de `github:osantonio/CID#v1.2.2` en un consumidor limpio con caché vacía → exit `0`, sin avisos, sin `react` ni `tailwindcss` (con `v1.2.1` instala los dos); `UID` con `bunx tsc --noEmit` en 0 errores y `bun test` con 318 pruebas en verde; build de `UID` en Dokploy completado con `v1.2.2`, y `/health`, la portada, su CSS y su JS en `200`.
+- [ ] 2.1.2 Añadir `cid/server/secret`, `cid/server/client-context`, `cid/server/env` y `cid/server/internal-logout` (más `DEFAULT_SESSION_CACHE_TTL_MS = 300_000` y `hashCookieValue`) con pruebas unitarias en `CID/tests/`, y publicar una nueva etiqueta para `AUID Plan 5.3.3`, `UID Plan 9.3.2` y `OID Plan 1.2.2` (`D-9.4`).
    - Verificación: `bunx tsc --noEmit` (0 errores), `bun test` en verde en `CID` y etiqueta nueva publicada en GitHub.
