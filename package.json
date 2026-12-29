@@ -1,6 +1,6 @@
 {
   "name": "cid",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "private": true,
   "exports": {
     "./theme.css": "./theme.css",
@@ -19,6 +19,14 @@
   "peerDependencies": {
     "react": "^19.3.1",
     "tailwindcss": "^4.3.5"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "tailwindcss": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
