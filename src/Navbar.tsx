@@ -36,9 +36,11 @@ export interface NavbarProps {
   unavailableLabel?: string;
   signOutLabel?: string;
   signingOutLabel?: string;
+  localSignOutLabel?: string;
   isSigningOut?: boolean;
   signOutError?: string | null;
   onSignOut?: () => void | Promise<void>;
+  onLocalSignOut?: () => void | Promise<void>;
   renderLink?: (props: NavbarLinkProps) => ReactNode;
 }
 
@@ -111,9 +113,11 @@ export function Navbar({
   unavailableLabel = "Sesión no disponible",
   signOutLabel = "Cerrar sesión",
   signingOutLabel = "Cerrando sesión...",
+  localSignOutLabel = "Salir solo de esta web",
   isSigningOut = false,
   signOutError = null,
   onSignOut,
+  onLocalSignOut,
   renderLink = defaultRenderLink,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -251,21 +255,37 @@ export function Navbar({
                     </Fragment>
                   ))}
 
-                  {onSignOut ? (
+                  {onLocalSignOut || onSignOut ? (
                     <>
                       <div
                         role="separator"
                         className="my-1 border-t border-border-subtle"
                       />
-                      <button
-                        type="button"
-                        role="menuitem"
-                        disabled={isSigningOut}
-                        onClick={onSignOut}
-                        className="w-full rounded px-3 py-2 text-left text-sm text-error transition hover:bg-surface-subtle disabled:opacity-50"
-                      >
-                        {isSigningOut ? signingOutLabel : signOutLabel}
-                      </button>
+                      {onLocalSignOut ? (
+                        <button
+                          type="button"
+                          role="menuitem"
+                          disabled={isSigningOut}
+                          onClick={() => {
+                            setMenuOpen(false);
+                            void onLocalSignOut();
+                          }}
+                          className="w-full rounded px-3 py-2 text-left text-sm text-ink transition hover:bg-surface-subtle disabled:opacity-50"
+                        >
+                          {localSignOutLabel}
+                        </button>
+                      ) : null}
+                      {onSignOut ? (
+                        <button
+                          type="button"
+                          role="menuitem"
+                          disabled={isSigningOut}
+                          onClick={onSignOut}
+                          className="w-full rounded px-3 py-2 text-left text-sm text-error transition hover:bg-surface-subtle disabled:opacity-50"
+                        >
+                          {isSigningOut ? signingOutLabel : signOutLabel}
+                        </button>
+                      ) : null}
                       {signOutError ? (
                         <p role="alert" className="px-3 pt-1 text-xs text-error">
                           {signOutError}
