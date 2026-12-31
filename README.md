@@ -8,7 +8,7 @@ Librería común de pantallas, utilidades de servidor y conector de servidor par
 |---|---|---|---|
 | 1. Pantallas comunes | Apps con pantallas (`UID`, `OID`) | `theme.css`, componentes React presentacionales puros (`cid/navbar`, `cid/footer`) y lógica de tema en navegador (`cid/theme`, `cid/use-theme`) | Sesión, router, llamadas al servidor ni módulos de `src/server` |
 | 2. Servidor transversal (`cid/server/*`) | Todas las apps, incluida `AUID` (sin React ni Elysia) | Utilidades técnicas sobre APIs nativas de Bun y Node (`secret`, `client-context`, `env`, `session-cache`, `internal-logout`, `db`, `migrator`) | React, Elysia, piezas de la capa 1 ni reglas exclusivas de una sola app |
-| 3. Kit de app propia (`cid/own-app/server/*`) | `OID` y futuras apps propias con dominio aparte | Clientes de AUID/UID, caché y guarda de sesión, cookies y grupos de rutas de Elysia (sesión, entrada con `usuario.id`, tema, cierre interno y borrado de cuenta) | Lo exclusivo de una sola app |
+| 3. Kit de app propia (`cid/own-app/*`) | `OID` y futuras apps propias con dominio aparte | Conector de servidor con rutas de Elysia (`cid/own-app/server/*`) y piezas de pantalla (`cid/own-app/web/*`: botones de entrada, tema de cuenta, modal y estado de salida, revalidación al volver a la pestaña) | Lo exclusivo de una sola app |
 
 Las capas 1 y 2 no se importan entre sí. La capa 3 puede usar ambas, y ninguna capa puede usar la 3. `react`, `tailwindcss` y `elysia` son `peerDependencies` opcionales: las APIs puras instalan `CID` sin React ni Elysia, y `elysia` se usa únicamente en `cid/own-app/server/*`.
 
@@ -203,6 +203,41 @@ export const app = new Elysia()
 - **Omitir un grupo entero:** no conectes ese grupo y reutiliza `resolveSession` de `cid/own-app/server/session-guard` junto con los clientes de AUID/UID.
 - **Aplicar una regla previa:** registra el hook o guardia en tu app **antes** de `.use(...)` del grupo.
 - **Aviso:** si sustituyes el grupo de entrada (`createUidSignInRoutes`), dejas de recibir automáticamente sus correcciones y mejoras futuras en `CID`.
+
+### Piezas de pantalla para apps propias (`cid/own-app/web/*`)
+
+Componentes y utilidades de navegador sin dependencia de router ni código de servidor. Esperan que la app publique las rutas de `cid/own-app/server/*` (`/api/auth/session`, `/api/auth/sign-out`, `/api/auth/usuario-id`, `/api/theme`) y la página `/sign-in`.
+
+- `cid/own-app/web/auth-api`: `fetchSession`, `signOut`, `shouldInvalidateSessionOnFocus` y tipos `AuthUser`, `SessionState`, `SignOutScope`, `SignOutResult`.
+- `cid/own-app/web/GoogleSignInButton`: botón «Continuar con Google».
+- `cid/own-app/web/UidSignInButton`: botón «Continuar con tu cuenta de usuario.id» / «Crear cuenta en usuario.id», `UID_SIGN_IN_ERROR_MESSAGES`, `parseUidSignInError` y `validateSignInSearch`.
+- `cid/own-app/web/account-theme`: `useAccountTheme(themeStore, userId)` y `saveAccountTheme(theme)`.
+- `cid/own-app/web/LocalSignOutDialog`: modal `<dialog>` de confirmación «Salir solo de …» (`LocalSignOutDialogProps`).
+- `cid/own-app/web/use-sign-out`: `useSignOut(onSignedOut)` para coordinar las dos salidas sin depender del router.
+- `cid/own-app/web/session-focus`: `watchSessionOnFocus({ getSession, onSessionChanged })` y `FOCUS_REVALIDATION_MIN_INTERVAL_MS` (`5_000`).
+
+```ts
+import { useAccountTheme } from "cid/own-app/web/account-theme";
+import type { SessionState } from "cid/own-app/web/auth-api";
+import { watchSessionOnFocus } from "cid/own-app/web/session-focus";
+import { useSignOut } from "cid/own-app/web/use-sign-out";
+import { createThemeStore } from "cid/theme";
+
+const themeStore = createThemeStore("demo");
+
+export function useDemoAccount(userId: string | null, invalidate: () => Promise<void>) {
+  const avatarUrl = useAccountTheme(themeStore, userId);
+  const signOutState = useSignOut(invalidate);
+  return { avatarUrl, signOutState };
+}
+
+export function startFocusWatch(
+  getSession: () => SessionState | undefined,
+  invalidate: () => Promise<void>,
+) {
+  return watchSessionOnFocus({ getSession, onSessionChanged: invalidate });
+}
+```
 
 **Pruebas locales:** `bun test` requiere PostgreSQL local (puerto `5432`) para `tests/migrator.test.ts`, que crea y elimina una base temporal `cid_test_*` (se puede sobrescribir la conexión administrativa con `TEST_DATABASE_ADMIN_URL`).
 

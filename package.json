@@ -1,6 +1,6 @@
 {
   "name": "cid",
-  "version": "1.8.1",
+  "version": "1.9.0",
   "private": true,
   "exports": {
     "./theme.css": "./theme.css",
@@ -29,7 +29,14 @@
     "./own-app/server/uid-sign-in-routes": "./src/own-app/server/uid-sign-in-routes.ts",
     "./own-app/server/theme-routes": "./src/own-app/server/theme-routes.ts",
     "./own-app/server/internal-logout-routes": "./src/own-app/server/internal-logout-routes.ts",
-    "./own-app/server/deletion-routes": "./src/own-app/server/deletion-routes.ts"
+    "./own-app/server/deletion-routes": "./src/own-app/server/deletion-routes.ts",
+    "./own-app/web/auth-api": "./src/own-app/web/auth-api.ts",
+    "./own-app/web/GoogleSignInButton": "./src/own-app/web/GoogleSignInButton.tsx",
+    "./own-app/web/UidSignInButton": "./src/own-app/web/UidSignInButton.tsx",
+    "./own-app/web/account-theme": "./src/own-app/web/account-theme.ts",
+    "./own-app/web/LocalSignOutDialog": "./src/own-app/web/LocalSignOutDialog.tsx",
+    "./own-app/web/use-sign-out": "./src/own-app/web/use-sign-out.ts",
+    "./own-app/web/session-focus": "./src/own-app/web/session-focus.ts"
   },
   "files": [
     "theme.css",
