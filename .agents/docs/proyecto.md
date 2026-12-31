@@ -3,13 +3,13 @@
 ## Documentos generales
 
 - [Proyecto general](../docs/proyecto.md)
-- [Decisiones](../docs/decisiones.md) (ámbito global: `D-9.1` a `D-9.6` en [`9-aspecto-comun.md`](../docs/decisiones/global/9-aspecto-comun.md))
+- [Decisiones](../docs/decisiones.md) (ámbito global: `D-9.1` a `D-9.8` en [`9-aspecto-comun.md`](../docs/decisiones/global/9-aspecto-comun.md))
 
 ## Qué es CID
 
 Librería interna común para las aplicaciones del ecosistema (`AUID`, `UID`, `OID` y apps futuras):
 
-1. **Aspecto y componentes UI:** hoja base `theme.css` (tipografía `Inter Variable`, paleta claro/oscuro, colores de estado y acentos `accent-uid` / `accent-oid` con Tailwind CSS v4) y componentes React presentacionales puros (`cid/navbar`).
+1. **Aspecto y componentes UI:** hoja base `theme.css` (tipografía `Inter Variable`, paleta claro/oscuro, colores de estado y acentos `accent-uid` / `accent-oid` con Tailwind CSS v4) y componentes React presentacionales puros (`cid/navbar`, `cid/footer`), más la lógica del tema en el navegador (`cid/theme`, `cid/use-theme`).
 2. **Utilidades compartidas de servidor (`D-9.4`):** módulos TypeScript puros sobre APIs nativas de Bun/Node bajo `cid/server/*` para evitar duplicar lógica de seguridad, contexto de cliente, configuración y cierre de sesión interno entre servicios.
 
 ## Alcance y reglas clave

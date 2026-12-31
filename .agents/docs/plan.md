@@ -16,8 +16,9 @@
 - [x] 1.2.1 Extraer la lógica de tema en navegador (`cid/theme`: `light`/`dark`/`system`, `localStorage`, `prefers-color-scheme` y clase `dark`), hoy duplicada con 12 líneas de diferencia entre `UID` y `OID`, con pruebas unitarias y adopción en `UID` y `OID`.
    - Verificación: `bunx tsc --noEmit` (0 errores), `bun test` en verde en `CID`, `UID` y `OID`, y cambio de tema claro/oscuro/sistema verificado en navegador en ambas apps.
    - Verificado el 2026-12-31 (CID `bc495fc`, etiqueta `v1.5.0`; UID `aadcba4`; OID `7085503`; auditoría 1 sin errores ni observaciones): `bunx tsc --noEmit` (0 errores en las tres), `bun test` en CID (`33 pass, 0 fail`), UID (`320 pass, 0 fail`) y OID (`102 pass, 0 fail`), y en navegador, en ambas apps, los tres modos, el cambio del dispositivo sin recargar y, con sesión, el tema compartido entre UID y OID. Desplegado en `app1` y `app2`, con `/health` en `200` (`D-9.7`).
-- [ ] 1.2.2 Extraer `<Footer />` y el selector segmentado de tema (`cid/footer`, componente React puro por props, mismo patrón que `<Navbar />`), hoy duplicados entre `UID` y `OID`, y adoptarlos en ambas apps.
+- [x] 1.2.2 Extraer `<Footer />` y el selector segmentado de tema (`cid/footer`, componente React puro por props, mismo patrón que `<Navbar />`), hoy duplicados entre `UID` y `OID`, y adoptarlos en ambas apps.
    - Verificación: `bunx tsc --noEmit` (0 errores), `bun test` en verde (incluyendo aislamiento de acento CSS) y pie idéntico al actual en escritorio y móvil, claro y oscuro, en `UID` y `OID`.
+   - Verificado el 2026-12-31 (CID `d328dbb`, etiqueta `v1.6.0`; UID `115404b`; OID `9d74a37`; auditoría 1 sin errores ni observaciones): `bunx tsc --noEmit` (0 errores en las tres), `bun test` en CID (`33 pass, 0 fail`), UID (`321 pass, 0 fail`, con el aislamiento del acento) y OID (`103 pass, 0 fail`), y en navegador, en ambas apps, medidas y estilos del pie iguales a los anteriores a 1280 y 375, en claro y oscuro, y selector manejable con el teclado. Desplegado en `app1` y `app2`, con `/health` en `200` (`D-9.8`).
 
 ## 2. Utilidades compartidas de servidor
 
