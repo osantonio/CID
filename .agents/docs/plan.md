@@ -37,8 +37,8 @@
 - [x] 2.2.1 Extraer el migrador SQL (`cid/server/migrator`, hoy copia exacta de 84 líneas con 0 diferencias entre `UID` y `OID`, y helper opcional `cid/server/db`), con pruebas unitarias y adopción en `UID` y `OID`.
    - Verificación: `bunx tsc --noEmit` (0 errores), `bun test` en verde en `CID`, `UID` y `OID` (repetir migración sin error y rechazar migración alterada), y cero copias locales del migrador en `UID` ni `OID`.
    - Verificado el 2026-12-31 (CID `bf4a322`, etiqueta `v1.7.0`; UID `9bb93e1`; OID `f040d30`; auditoría 1 sin errores ni observaciones): `bunx tsc --noEmit` (0 errores en las tres), `bun test` en CID (`36 pass, 0 fail`), UID (`319 pass, 0 fail`) y OID (`101 pass, 0 fail`), y `bun run migrate`, que omite todas las ya aplicadas (8 en UID y 3 en OID). Desplegado en `app1` y `app2`, con las migraciones omitidas en sus registros y `/health` en `200` (`D-9.9`).
-- [ ] 2.2.2 Documentar en `CID/README.md` y `CID/.agents/docs/proyecto.md` la separación en 3 capas (`UI común`, `servidor transversal` `cid/server/*` y `kit de app propia` `cid/own-app/*`), sus reglas de dependencias y el aislamiento de `@source` en `theme.css`.
-   - Verificación: `README.md` y `proyecto.md` describen las 3 capas, sus sub-exports y qué no debe entrar en cada una, y la prueba de aislamiento CSS sigue en verde.
+- [ ] 2.2.2 Documentar en `CID/README.md` las dos capas publicadas y en `CID/.agents/docs/proyecto.md` las tres, con la 3 como prevista, sus reglas de dependencias y el aislamiento de `@source`.
+   - Verificación: el `README.md` nombra todos los sub-exports de `package.json` y ninguno más; `proyecto.md` describe las tres capas y qué no entra en cada una; la prueba de aislamiento de CSS sigue en verde.
 
 ## 3. Kit de app propia (OID y apps futuras)
 
