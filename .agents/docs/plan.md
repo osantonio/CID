@@ -47,7 +47,8 @@
 
 Planeado desde ya para ordenar la arquitectura por capas. Se ejecuta cuando nazca la App 3 (o por orden explícita del usuario) para validar el contrato sobre dos apps propias reales (`OID` + App 3).
 
-- [ ] 3.1.1 Extraer el núcleo de servidor para apps propias (`cid/own-app/server/*`), incluidas las rutas de Elysia de sesión, entrada, tema, aviso de cierre y borrado, y adoptarlo en `OID` (por orden del usuario antes de la App 3).
+- [x] 3.1.1 Extraer el núcleo de servidor para apps propias (`cid/own-app/server/*`), incluidas las rutas de Elysia de sesión, entrada, tema, aviso de cierre y borrado, y adoptarlo en `OID` (por orden del usuario antes de la App 3).
    - Verificación: `bunx tsc --noEmit` (0 errores); `bun test` en verde en `CID`, con una app ficticia de otro identificador, y en `OID`; `elysia` opcional y usada solo en `cid/own-app/server/*`; sin nada privado ni direcciones internas (`D-9.4`); navegador en `OID`. La comprobación con la App 3 real se hará cuando nazca.
+   - Verificado el 2026-12-31 (CID `3c2bbfb` y `dfd9b8e`, etiqueta `v1.8.1`; OID `a483671` y `81211fb`; auditoría 2 sin errores ni observaciones): `bunx tsc --noEmit` (0 errores en ambas), `bun test` en CID (`55 pass, 0 fail`) y OID (`91 pass, 0 fail`); instalación limpia sin Elysia ni React; 1.540 peticiones con respuestas, cookies y registros idénticos a los de OID `f040d30`; y en navegador, en local, entrar, recargar, tema, salir solo de OID y cerrar sesión. Desplegado en `app2`, con `/health` en `200` (`D-9.11`).
 - [ ] 3.1.2 Extraer las piezas de frontend repetibles en toda app propia (`cid/own-app/web/*`): `GoogleSignInButton`, `UidSignInButton`, `account-theme` y utilidades de `auth-api` (incluyendo `shouldInvalidateSessionOnFocus`).
    - Verificación: `bunx tsc --noEmit` (0 errores), `bun test` en verde en `CID`, `OID` y la nueva app propia, y aislamiento de acento CSS verificado.
