@@ -47,7 +47,7 @@
 
 Planeado desde ya para ordenar la arquitectura por capas. Se ejecuta cuando nazca la App 3 (o por orden explícita del usuario) para validar el contrato sobre dos apps propias reales (`OID` + App 3).
 
-- [ ] 3.1.1 Extraer el núcleo de servidor para apps propias (`cid/own-app/server/*`): `session-cache` completo (con `theme`, `avatarUrl`, `renewedCookie` y `forgetUser`), `session-cookie`, `auid-client`, `uid-client`, `service-request`, `uid-sign-in-flow`, `session-guard` y lógica compartida de `auth-routes`, `theme-routes` y `deletion-routes`.
-   - Verificación: `bunx tsc --noEmit` (0 errores), `bun test` en verde en `CID`, `OID` y la nueva app propia, sin importar `elysia` como dependencia obligatoria en `CID` y sin filtrar nada privado ni URLs internas (`D-9.4`).
+- [ ] 3.1.1 Extraer el núcleo de servidor para apps propias (`cid/own-app/server/*`), incluidas las rutas de Elysia de sesión, entrada, tema, aviso de cierre y borrado, y adoptarlo en `OID` (por orden del usuario antes de la App 3).
+   - Verificación: `bunx tsc --noEmit` (0 errores); `bun test` en verde en `CID`, con una app ficticia de otro identificador, y en `OID`; `elysia` opcional y usada solo en `cid/own-app/server/*`; sin nada privado ni direcciones internas (`D-9.4`); navegador en `OID`. La comprobación con la App 3 real se hará cuando nazca.
 - [ ] 3.1.2 Extraer las piezas de frontend repetibles en toda app propia (`cid/own-app/web/*`): `GoogleSignInButton`, `UidSignInButton`, `account-theme` y utilidades de `auth-api` (incluyendo `shouldInvalidateSessionOnFocus`).
    - Verificación: `bunx tsc --noEmit` (0 errores), `bun test` en verde en `CID`, `OID` y la nueva app propia, y aislamiento de acento CSS verificado.

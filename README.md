@@ -1,15 +1,16 @@
 # CID
 
-Librería común de pantallas y utilidades de servidor para las aplicaciones del ecosistema con Bun, TypeScript y Tailwind CSS v4.
+Librería común de pantallas, utilidades de servidor y conector de servidor para apps propias con Bun, TypeScript y Tailwind CSS v4.
 
 ## Capas publicadas
 
 | Capa | Para quién | Contiene | No debe entrar |
 |---|---|---|---|
 | 1. Pantallas comunes | Apps con pantallas (`UID`, `OID`) | `theme.css`, componentes React presentacionales puros (`cid/navbar`, `cid/footer`) y lógica de tema en navegador (`cid/theme`, `cid/use-theme`) | Sesión, router, llamadas al servidor ni módulos de `src/server` |
-| 2. Servidor transversal (`cid/server/*`) | Todas las apps, incluida `AUID` (sin React) | Utilidades técnicas sobre APIs nativas de Bun y Node (`secret`, `client-context`, `env`, `session-cache`, `internal-logout`, `db`, `migrator`) | React, Elysia, piezas de la capa 1 ni reglas exclusivas de una sola app |
+| 2. Servidor transversal (`cid/server/*`) | Todas las apps, incluida `AUID` (sin React ni Elysia) | Utilidades técnicas sobre APIs nativas de Bun y Node (`secret`, `client-context`, `env`, `session-cache`, `internal-logout`, `db`, `migrator`) | React, Elysia, piezas de la capa 1 ni reglas exclusivas de una sola app |
+| 3. Kit de app propia (`cid/own-app/server/*`) | `OID` y futuras apps propias con dominio aparte | Clientes de AUID/UID, caché y guarda de sesión, cookies y grupos de rutas de Elysia (sesión, entrada con `usuario.id`, tema, cierre interno y borrado de cuenta) | Lo exclusivo de una sola app |
 
-Las capas 1 y 2 no se importan entre sí. `react` y `tailwindcss` son `peerDependencies` opcionales para que las APIs puras instalen `CID` sin React.
+Las capas 1 y 2 no se importan entre sí. La capa 3 puede usar ambas, y ninguna capa puede usar la 3. `react`, `tailwindcss` y `elysia` son `peerDependencies` opcionales: las APIs puras instalan `CID` sin React ni Elysia, y `elysia` se usa únicamente en `cid/own-app/server/*`.
 
 ## Instalación
 
@@ -131,6 +132,77 @@ import { sendInternalLogout, readInternalLogout } from "cid/server/internal-logo
 import { createDbClient } from "cid/server/db";
 import { runMigrations } from "cid/server/migrator";
 ```
+
+## Capa 3: Kit de servidor para apps propias (`cid/own-app/server/*`)
+
+Reúne las piezas de servidor compartidas por apps propias con dominio aparte (`OID` y apps futuras). Usa `elysia` como dependencia opcional y parametriza cookies (`<id>_session`, `<id>_flow`, con `__Host-` en producción), cabecera de borrado (`x-<id>-service-key`) y prefijo de registro (`[<ID>]`) mediante `appId`.
+
+Módulos publicados:
+
+- `cid/own-app/server/own-app`: `OwnAppDeps` y `logTag`.
+- `cid/own-app/server/service-request`: `requestService`, `ServiceUnavailableError`, `ServiceJsonResponse`, `ServiceRequestParams` y `ServiceName`.
+- `cid/own-app/server/auid-client`: `createAuidClient`, `DEFAULT_AUID_READ_TIMEOUT_MS`, `DEFAULT_AUID_ACTION_TIMEOUT_MS`, `AuidClient` y `AuidClientOptions`.
+- `cid/own-app/server/uid-client`: `createUidClient`, `isThemePreference`, `DEFAULT_UID_READ_TIMEOUT_MS`, `DEFAULT_UID_ACTION_TIMEOUT_MS` y tipos de perfil/responsable.
+- `cid/own-app/server/session-cookie`: `getAuidCookieName`, `getSessionCookieName`, `readSessionCookie`, `readOwnSessionCookie`, `formatAuidCookieHeader`, `setSessionCookie`, `clearSessionCookie` y `ParsedSessionCookie`.
+- `cid/own-app/server/session-cache`: `createSessionCache`, `DEFAULT_SESSION_CACHE_MAX_ENTRIES` y tipos de caché de sesión.
+- `cid/own-app/server/session-guard`: `resolveSession` y `ResolvedSession`.
+- `cid/own-app/server/auth-messages`: `AuthErrorResponse`, `INVALID_CONTENT_TYPE_ERROR`, `INVALID_ORIGIN_ERROR`, `SERVICE_UNAVAILABLE_ERROR` y `SIGN_OUT_FAILED_ERROR`.
+- `cid/own-app/server/http-responses`: `isJsonContentType`, `jsonResponse` y `errorResponse`.
+- `cid/own-app/server/request-origin`: `isExpectedOrigin`.
+- `cid/own-app/server/auth-routes`: `createAuthRoutes` (`/api/auth/session`, `/api/auth/sign-out`).
+- `cid/own-app/server/uid-sign-in-routes`: `createUidSignInRoutes` y `UidSignInRoutesDeps` (`/api/auth/usuario-id`, `/api/auth/usuario-id/callback`).
+- `cid/own-app/server/theme-routes`: `createThemeRoutes` (`/api/theme`).
+- `cid/own-app/server/internal-logout-routes`: `createInternalLogoutRoutes` y `InternalLogoutRoutesDeps` (`/api/internal/auth/logout`).
+- `cid/own-app/server/deletion-routes`: `createDeletionRoutes` y `DeletionRoutesDeps` (`/internal/account-deletion`).
+
+```ts
+import { Elysia } from "elysia";
+import { createAuthRoutes } from "cid/own-app/server/auth-routes";
+import { createDeletionRoutes } from "cid/own-app/server/deletion-routes";
+import { createInternalLogoutRoutes } from "cid/own-app/server/internal-logout-routes";
+import type { OwnAppDeps } from "cid/own-app/server/own-app";
+import { createSessionCache } from "cid/own-app/server/session-cache";
+import { createThemeRoutes } from "cid/own-app/server/theme-routes";
+import { createUidSignInRoutes } from "cid/own-app/server/uid-sign-in-routes";
+
+const sessionCache = createSessionCache();
+const authDeps: OwnAppDeps = {
+  appId: "demo",
+  auidOptions: {
+    auidUrl: "https://auth.example.test",
+    clientId: "demo-client",
+    clientSecret: "demo-secret",
+  },
+  uidOptions: {
+    uidUrl: "https://uid.example.test",
+    clientIpHeader: null,
+  },
+  clientIpHeader: null,
+  sessionCache,
+};
+
+export const app = new Elysia()
+  .use(createAuthRoutes(authDeps))
+  .use(createUidSignInRoutes({ ...authDeps, publicBaseUrl: "https://demo.example.test" }))
+  .use(createThemeRoutes(authDeps))
+  .use(createInternalLogoutRoutes({ sessionCache, logoutServiceKey: null }))
+  .use(
+    createDeletionRoutes({
+      appId: "demo",
+      sessionCache,
+      serviceKey: null,
+      deleteAccountData: async () => {},
+    }),
+  );
+```
+
+### Cómo personalizar las rutas en una app propia
+
+- **Añadir rutas propias:** encadena tus rutas o grupos `.use(...)` sobre la instancia de Elysia.
+- **Sustituir una ruta puntual:** declara la misma ruta **después** del grupo correspondiente para sobrescribirla.
+- **Omitir un grupo entero:** no conectes ese grupo y reutiliza `resolveSession` de `cid/own-app/server/session-guard` junto con los clientes de AUID/UID.
+- **Aplicar una regla previa:** registra el hook o guardia en tu app **antes** de `.use(...)` del grupo.
+- **Aviso:** si sustituyes el grupo de entrada (`createUidSignInRoutes`), dejas de recibir automáticamente sus correcciones y mejoras futuras en `CID`.
 
 **Pruebas locales:** `bun test` requiere PostgreSQL local (puerto `5432`) para `tests/migrator.test.ts`, que crea y elimina una base temporal `cid_test_*` (se puede sobrescribir la conexión administrativa con `TEST_DATABASE_ADMIN_URL`).
 

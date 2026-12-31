@@ -1,6 +1,6 @@
 {
   "name": "cid",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "private": true,
   "exports": {
     "./theme.css": "./theme.css",
@@ -14,7 +14,22 @@
     "./server/session-cache": "./src/server/session-cache.ts",
     "./server/internal-logout": "./src/server/internal-logout.ts",
     "./server/db": "./src/server/db.ts",
-    "./server/migrator": "./src/server/migrator.ts"
+    "./server/migrator": "./src/server/migrator.ts",
+    "./own-app/server/own-app": "./src/own-app/server/own-app.ts",
+    "./own-app/server/service-request": "./src/own-app/server/service-request.ts",
+    "./own-app/server/auid-client": "./src/own-app/server/auid-client.ts",
+    "./own-app/server/uid-client": "./src/own-app/server/uid-client.ts",
+    "./own-app/server/session-cookie": "./src/own-app/server/session-cookie.ts",
+    "./own-app/server/session-cache": "./src/own-app/server/session-cache.ts",
+    "./own-app/server/session-guard": "./src/own-app/server/session-guard.ts",
+    "./own-app/server/auth-messages": "./src/own-app/server/auth-messages.ts",
+    "./own-app/server/http-responses": "./src/own-app/server/http-responses.ts",
+    "./own-app/server/request-origin": "./src/own-app/server/request-origin.ts",
+    "./own-app/server/auth-routes": "./src/own-app/server/auth-routes.ts",
+    "./own-app/server/uid-sign-in-routes": "./src/own-app/server/uid-sign-in-routes.ts",
+    "./own-app/server/theme-routes": "./src/own-app/server/theme-routes.ts",
+    "./own-app/server/internal-logout-routes": "./src/own-app/server/internal-logout-routes.ts",
+    "./own-app/server/deletion-routes": "./src/own-app/server/deletion-routes.ts"
   },
   "files": [
     "theme.css",
@@ -28,10 +43,14 @@
     "@fontsource-variable/inter": "5.3.2"
   },
   "peerDependencies": {
+    "elysia": "^1.4.34",
     "react": "^19.3.1",
     "tailwindcss": "^4.3.5"
   },
   "peerDependenciesMeta": {
+    "elysia": {
+      "optional": true
+    },
     "react": {
       "optional": true
     },
@@ -43,6 +62,7 @@
     "@types/bun": "1.5.0",
     "@types/react": "^19.3.4",
     "bun-plugin-tailwind": "0.1.2",
+    "elysia": "1.4.34",
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2"
   }

@@ -13,6 +13,7 @@ import { join, resolve } from "node:path";
 
 const PROJECT_ROOT = resolve(import.meta.dir, "..");
 const SERVER_ONLY_CLASS = "bg-[#123456]";
+const OWN_APP_SERVER_ONLY_CLASS = "bg-[#654321]";
 const UI_CLASS = "bg-[#abcdef]";
 
 function compileThemeInTempProject(): string {
@@ -31,6 +32,10 @@ function compileThemeInTempProject(): string {
     writeFileSync(
       join(tempDir, "src", "server", "tailwind-marker.ts"),
       `export const marker = "${SERVER_ONLY_CLASS}";\n`,
+    );
+    writeFileSync(
+      join(tempDir, "src", "own-app", "server", "tailwind-marker.ts"),
+      `export const marker = "${OWN_APP_SERVER_ONLY_CLASS}";\n`,
     );
     writeFileSync(
       join(tempDir, "src", "tailwind-marker.tsx"),
@@ -86,6 +91,10 @@ describe("theme.css @source isolation", () => {
 
   test("no incluye clases presentes únicamente en src/server", () => {
     expect(css).not.toContain("#123456");
+  });
+
+  test("no incluye clases presentes únicamente en src/own-app/server", () => {
+    expect(css).not.toContain("#654321");
   });
 
   test("sí incluye clases presentes en src", () => {
