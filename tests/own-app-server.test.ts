@@ -422,4 +422,107 @@ describe("cid/own-app/server con app ficticia demo (Plan CID 3.1.1)", () => {
       app.stop();
     }
   });
+
+  test("personalización: declarar la misma dirección después del grupo sustituye las 8 rutas del kit", async () => {
+    const sessionCache = createSessionCache();
+    const deps: OwnAppDeps = {
+      appId: "demo",
+      auidOptions: {
+        auidUrl: AUID_PUBLIC_URL,
+        auidInternalUrl: `http://127.0.0.1:${fakeAuid.port}`,
+        clientId: "demo-client",
+        clientSecret: "demo-secret",
+      },
+      uidOptions: {
+        uidUrl: UID_PUBLIC_URL,
+        uidInternalUrl: `http://127.0.0.1:${fakeUid.port}`,
+        clientIpHeader: null,
+      },
+      clientIpHeader: null,
+      sessionCache,
+      isProd: () => false,
+    };
+
+    const app = new Elysia()
+      .use(createAuthRoutes(deps))
+      .use(createUidSignInRoutes({ ...deps, publicBaseUrl: PUBLIC_BASE_URL }))
+      .use(createThemeRoutes(deps))
+      .use(
+        createInternalLogoutRoutes({
+          sessionCache,
+          logoutServiceKey: LOGOUT_KEY,
+        }),
+      )
+      .use(
+        createDeletionRoutes({
+          appId: "demo",
+          sessionCache,
+          serviceKey: DELETION_KEY,
+          deleteAccountData: async () => {},
+        }),
+      )
+      .get("/api/auth/session", () => ({ custom: "session" }))
+      .post("/api/auth/sign-out", () => ({ custom: "sign-out" }))
+      .get("/api/auth/usuario-id", () => ({ custom: "sign-in" }))
+      .get("/api/auth/usuario-id/callback", () => ({ custom: "callback" }))
+      .get("/api/theme", () => ({ custom: "theme-get" }))
+      .patch("/api/theme", () => ({ custom: "theme-patch" }))
+      .post(INTERNAL_LOGOUT_PATH, () => ({ custom: "internal-logout" }))
+      .post("/internal/account-deletion", () => ({ custom: "deletion" }));
+
+    app.listen(0);
+    const port = app.server?.port;
+    if (!port) {
+      throw new Error("No se pudo iniciar la app de personalización.");
+    }
+    const baseUrl = `http://127.0.0.1:${port}`;
+
+    try {
+      const cases: Array<{
+        method: "GET" | "POST" | "PATCH";
+        path: string;
+        expected: string;
+      }> = [
+        { method: "GET", path: "/api/auth/session", expected: "session" },
+        { method: "POST", path: "/api/auth/sign-out", expected: "sign-out" },
+        { method: "GET", path: "/api/auth/usuario-id", expected: "sign-in" },
+        {
+          method: "GET",
+          path: "/api/auth/usuario-id/callback",
+          expected: "callback",
+        },
+        { method: "GET", path: "/api/theme", expected: "theme-get" },
+        { method: "PATCH", path: "/api/theme", expected: "theme-patch" },
+        {
+          method: "POST",
+          path: INTERNAL_LOGOUT_PATH,
+          expected: "internal-logout",
+        },
+        {
+          method: "POST",
+          path: "/internal/account-deletion",
+          expected: "deletion",
+        },
+      ];
+
+      for (const { method, path, expected } of cases) {
+        const res = await fetch(`${baseUrl}${path}`, {
+          method,
+          headers:
+            method === "GET"
+              ? undefined
+              : {
+                  "content-type": "application/json",
+                  origin: PUBLIC_BASE_URL,
+                },
+          body: method === "GET" ? undefined : JSON.stringify({}),
+          redirect: "manual",
+        });
+        expect(res.status).toBe(200);
+        expect(await res.json()).toEqual({ custom: expected });
+      }
+    } finally {
+      void app.stop(true);
+    }
+  });
 });

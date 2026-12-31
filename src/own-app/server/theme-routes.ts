@@ -77,7 +77,7 @@ export function createThemeRoutes(deps: OwnAppDeps) {
         return errorResponse(INVALID_ORIGIN_ERROR);
       }
     })
-    .get("/", async ({ headers, request, server }) => {
+    .get("", async ({ headers, request, server }) => {
       const resolved = await resolveSession(
         deps,
         headers.cookie,
@@ -124,7 +124,7 @@ export function createThemeRoutes(deps: OwnAppDeps) {
         throw error;
       }
     })
-    .patch("/", async ({ body, headers, request, server }) => {
+    .patch("", async ({ body, headers, request, server }) => {
       const resolved = await resolveSession(
         deps,
         headers.cookie,
