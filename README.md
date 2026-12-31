@@ -83,6 +83,8 @@ CID exporta módulos TypeScript puros sobre APIs nativas de Bun y Node, sin depe
 - `cid/server/env`: `isProduction`, `getRequiredEnv`, `getRequiredPort` (`PORT` es obligatorio, sin valor por defecto), `getDatabaseUrl`, `parseHttpUrl`, `getClientIpHeader`, `getOptionalServiceKey` y `MIN_SERVICE_KEY_LENGTH`.
 - `cid/server/session-cache`: `DEFAULT_SESSION_CACHE_TTL_MS` (`300_000`) y `hashCookieValue`.
 - `cid/server/internal-logout`: `INTERNAL_LOGOUT_PATH`, `LOGOUT_SERVICE_KEY_HEADER`, `DEFAULT_LOGOUT_TIMEOUT_MS`, `sendInternalLogout` y `readInternalLogout`.
+- `cid/server/db`: `DEFAULT_DB_CONNECTION_TIMEOUT_SECONDS` (`5`) y `createDbClient` (cliente PostgreSQL nativo `Bun.SQL` con tope de conexión de 5 segundos).
+- `cid/server/migrator`: `runMigrations(db, migrationsDir)` y `MigrationResult` (aplica `.sql` ordenados en transacción y valida checksum SHA-256 en `schema_migrations`).
 
 ```ts
 import { matchesSecret } from "cid/server/secret";
@@ -90,7 +92,11 @@ import { readClientContext } from "cid/server/client-context";
 import { getRequiredPort } from "cid/server/env";
 import { DEFAULT_SESSION_CACHE_TTL_MS, hashCookieValue } from "cid/server/session-cache";
 import { sendInternalLogout, readInternalLogout } from "cid/server/internal-logout";
+import { createDbClient } from "cid/server/db";
+import { runMigrations } from "cid/server/migrator";
 ```
+
+**Pruebas locales:** `bun test` requiere PostgreSQL local (puerto `5432`) para `tests/migrator.test.ts`, que crea y elimina una base temporal `cid_test_*` (se puede sobrescribir la conexión administrativa con `TEST_DATABASE_ADMIN_URL`).
 
 **Aviso:** CID es público en GitHub (`D-9.4`). No agregues claves, tokens, datos privados ni direcciones internas en ninguno de sus módulos.
 

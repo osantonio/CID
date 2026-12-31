@@ -1,6 +1,6 @@
 {
   "name": "cid",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "exports": {
     "./theme.css": "./theme.css",
@@ -12,7 +12,9 @@
     "./server/client-context": "./src/server/client-context.ts",
     "./server/env": "./src/server/env.ts",
     "./server/session-cache": "./src/server/session-cache.ts",
-    "./server/internal-logout": "./src/server/internal-logout.ts"
+    "./server/internal-logout": "./src/server/internal-logout.ts",
+    "./server/db": "./src/server/db.ts",
+    "./server/migrator": "./src/server/migrator.ts"
   },
   "files": [
     "theme.css",
