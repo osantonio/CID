@@ -1,10 +1,11 @@
 {
   "name": "cid",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "exports": {
     "./theme.css": "./theme.css",
     "./navbar": "./src/Navbar.tsx",
+    "./theme": "./src/theme.ts",
     "./server/secret": "./src/server/secret.ts",
     "./server/client-context": "./src/server/client-context.ts",
     "./server/env": "./src/server/env.ts",

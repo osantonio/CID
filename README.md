@@ -30,6 +30,26 @@ Luego ejecuta `bun install`.
 
 2. Elige la clase de acento correspondiente en `<html>` (`accent-uid` o `accent-oid`). El modo oscuro se activa añadiendo la clase `dark` a `<html>`.
 
+## Tema en navegador (`cid/theme`)
+
+Exporta `ThemePreference`, `ResolvedTheme`, `parseThemePreference`, `resolveTheme` y `createThemeStore(appId)` (sin dependencia de React). Cada aplicación define un módulo corto con su identificador interno (`<id>-theme` y `<id>:theme-changed`):
+
+```ts
+import { createThemeStore } from "cid/theme";
+
+export type { ThemePreference } from "cid/theme";
+
+export const {
+  storageKey: THEME_STORAGE_KEY,
+  changedEvent: THEME_CHANGED_EVENT,
+  getStoredTheme,
+  applyTheme,
+  initThemeListener,
+} = createThemeStore("uid");
+```
+
+El script en línea de `index.html` que aplica el tema antes del primer pintado debe leer la misma clave `<id>-theme` de `localStorage`.
+
 ## Utilidades compartidas de servidor
 
 CID exporta módulos TypeScript puros sobre APIs nativas de Bun y Node, sin dependencias de frameworks HTTP ni de React:
