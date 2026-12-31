@@ -3,7 +3,7 @@
 ## Documentos generales
 
 - [Proyecto general](../docs/proyecto.md)
-- [Decisiones](../docs/decisiones.md) (ámbito global: `D-9.1` a `D-9.8` en [`9-aspecto-comun.md`](../docs/decisiones/global/9-aspecto-comun.md))
+- [Decisiones](../docs/decisiones.md) (ámbito global: `D-9.1` a `D-9.9` en [`9-aspecto-comun.md`](../docs/decisiones/global/9-aspecto-comun.md))
 
 ## Qué es CID
 
