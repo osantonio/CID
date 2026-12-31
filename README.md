@@ -50,6 +50,30 @@ export const {
 
 El script en línea de `index.html` que aplica el tema antes del primer pintado debe leer la misma clave `<id>-theme` de `localStorage`.
 
+## Pie de página y hook de tema (`cid/footer` y `cid/use-theme`)
+
+- `cid/footer`: exporta `Footer`, `FooterProps`, `FooterLink` y `FooterLinkProps`. Componente React presentacional puro con `siteName`, `notice?`, `links?`, `theme`, `onSelectTheme` y `renderLink?`. El selector de tema usa `<input type="radio">` nativos para navegación por teclado (Tab y flechas).
+- `cid/use-theme`: exporta `useThemePreference(store)`, hook React que lee el tema guardado de un almacén de `cid/theme` y escucha sus eventos de cambio.
+
+```tsx
+import { Footer as CidFooter } from "cid/footer";
+import { useThemePreference } from "cid/use-theme";
+import { applyTheme, themeStore } from "../features/theme/theme.ts";
+
+export function Footer() {
+  const theme = useThemePreference(themeStore);
+
+  return (
+    <CidFooter
+      siteName="usuario.id"
+      links={[{ label: "Política de datos", href: "/data-policy" }]}
+      theme={theme}
+      onSelectTheme={(next) => applyTheme(next)}
+    />
+  );
+}
+```
+
 ## Utilidades compartidas de servidor
 
 CID exporta módulos TypeScript puros sobre APIs nativas de Bun y Node, sin dependencias de frameworks HTTP ni de React:
