@@ -13,7 +13,7 @@ Librería interna común para las aplicaciones del ecosistema (`AUID`, `UID`, `O
 | Capa | Para quién | Contiene | No debe entrar |
 |---|---|---|---|
 | 1. Pantallas comunes (`cid/ui/*`) | Apps con pantallas (`UID`, `OID`) | `theme.css` (`Inter Variable`, paleta claro/oscuro, colores de estado, acentos `accent-uid`/`accent-oid`), componentes React presentacionales puros (`cid/ui/navbar`, `cid/ui/footer`) y lógica de tema en navegador (`cid/ui/theme-store`, `cid/ui/use-theme-preference`) | Sesión, router, llamadas al servidor ni módulos de `src/server` |
-| 2. Servidor transversal (`cid/server/*`) | Todas las apps, incluida `AUID` | Utilidades técnicas puras sobre APIs de Bun y Node (`secret-comparison`, `request-client-info`, `env`, `session-cache-key`, `cross-app-sign-out`, `database`, `database-migrator`) (`D-9.4`) | React, Elysia, piezas de la capa 1 ni reglas de una sola app |
+| 2. Servidor transversal (`cid/server/*`) | Todas las apps, incluida `AUID` | Utilidades técnicas puras sobre APIs de Bun y Node (`secret-comparison`, `request-client-info`, `env`, `session-cache-key`, `cross-app-sign-out`, `database`, `database-migrator`, `file-format`, `openrouter`) (`D-9.4`, `D-9.14`) | React, Elysia, piezas de la capa 1 ni reglas de una sola app |
 | 3. Kit de app propia (`cid/own-app/*`) | `OID` y futuras apps propias | Conector de servidor con rutas de Elysia (`cid/own-app/server/*`, publicado) y piezas de frontend repetibles (`cid/own-app/web/*`, publicado) | Lo exclusivo de una sola app |
 
 ## Alcance y reglas clave

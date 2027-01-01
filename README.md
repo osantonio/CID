@@ -7,7 +7,7 @@ Librería común de pantallas, utilidades de servidor y kit para apps propias co
 | Capa | Para quién | Contiene | No debe entrar |
 |---|---|---|---|
 | 1. Pantallas comunes (`cid/ui/*`) | Apps con pantallas (`UID`, `OID`) | `theme.css`, componentes React presentacionales puros (`cid/ui/navbar`, `cid/ui/footer`) y lógica de tema en navegador (`cid/ui/theme-store`, `cid/ui/use-theme-preference`) | Sesión, router, llamadas al servidor ni módulos de `src/server` |
-| 2. Servidor transversal (`cid/server/*`) | Todas las apps, incluida `AUID` (sin React ni Elysia) | Utilidades técnicas sobre APIs nativas de Bun y Node (`secret-comparison`, `request-client-info`, `env`, `session-cache-key`, `cross-app-sign-out`, `database`, `database-migrator`) | React, Elysia, piezas de la capa 1 ni reglas exclusivas de una sola app |
+| 2. Servidor transversal (`cid/server/*`) | Todas las apps, incluida `AUID` (sin React ni Elysia) | Utilidades técnicas sobre APIs nativas de Bun y Node (`secret-comparison`, `request-client-info`, `env`, `session-cache-key`, `cross-app-sign-out`, `database`, `database-migrator`, `file-format`, `openrouter`) | React, Elysia, piezas de la capa 1 ni reglas exclusivas de una sola app |
 | 3. Kit de app propia (`cid/own-app/*`) | `OID` y futuras apps propias con dominio aparte | Conector de servidor con rutas de Elysia (`cid/own-app/server/*`) y piezas de pantalla (`cid/own-app/web/*`: botones de entrada, tema de cuenta, modal y estado de salida, revalidación al volver a la pestaña) | Lo exclusivo de una sola app |
 
 Las capas 1 y 2 no se importan entre sí. La capa 3 puede usar ambas, y ninguna capa puede usar la 3. `react`, `tailwindcss` y `elysia` son `peerDependencies` opcionales: las APIs puras instalan `CID` sin React ni Elysia, y `elysia` se usa únicamente en `cid/own-app/server/*`.
@@ -122,6 +122,8 @@ Módulos TypeScript puros sobre APIs nativas de Bun y Node, sin dependencias de 
 - `cid/server/cross-app-sign-out`: `INTERNAL_LOGOUT_PATH`, `LOGOUT_SERVICE_KEY_HEADER`, `DEFAULT_LOGOUT_TIMEOUT_MS`, `sendInternalLogout` y `readInternalLogout`.
 - `cid/server/database`: `DEFAULT_DB_CONNECTION_TIMEOUT_SECONDS` (`5`) y `createDbClient` (cliente PostgreSQL nativo `Bun.SQL` con tope de conexión de 5 segundos).
 - `cid/server/database-migrator`: `runMigrations(db, migrationsDir)` y `MigrationResult` (aplica `.sql` ordenados en transacción y valida checksum SHA-256 en `schema_migrations`).
+- `cid/server/file-format`: `detectFileFormat(bytes)` y `FileFormat` (reconoce PDF, JPEG, PNG y WebP inspeccionando sus primeros bytes).
+- `cid/server/openrouter`: `requestOpenRouter`, `DEFAULT_OPENROUTER_TIMEOUT_MS` (`10_000`) y tipos `OpenRouterRequest`, `OpenRouterResult`, `OpenRouterFailureReason`, `OpenRouterReasoningEffort` y `OpenRouterResponseSchema` (petición estructurada a OpenRouter sin reintentos y con ZDR + `data_collection: "deny"` + proveedor único por defecto).
 
 ```ts
 import { matchesSecret } from "cid/server/secret-comparison";
@@ -131,6 +133,48 @@ import { DEFAULT_SESSION_CACHE_TTL_MS, hashCookieValue } from "cid/server/sessio
 import { sendInternalLogout, readInternalLogout } from "cid/server/cross-app-sign-out";
 import { createDbClient } from "cid/server/database";
 import { runMigrations } from "cid/server/database-migrator";
+import { detectFileFormat } from "cid/server/file-format";
+import { requestOpenRouter } from "cid/server/openrouter";
+```
+
+Ejemplo con `cid/server/openrouter` y `cid/server/file-format` (cada app entrega su clave `apiKey`, valida `result.data` antes de usarlo porque es `unknown`, y registra `reason`, `status` y `durationMs` ya que el conector no escribe en el registro):
+
+```ts
+import { detectFileFormat } from "cid/server/file-format";
+import { requestOpenRouter } from "cid/server/openrouter";
+
+export async function extractDocument(apiKey: string, fileBytes: Uint8Array) {
+  if (!detectFileFormat(fileBytes)) {
+    return null;
+  }
+
+  const result = await requestOpenRouter({
+    apiKey,
+    model: "anthropic/claude-haiku-5.5",
+    provider: "google-vertex/global",
+    instructions: "Extrae los campos del documento en JSON.",
+    prompt: "Lee el documento adjunto.",
+    files: [fileBytes],
+    responseSchema: {
+      name: "document_fields",
+      schema: {
+        type: "object",
+        properties: { title: { type: "string" } },
+        required: ["title"],
+        additionalProperties: false,
+      },
+    },
+    maxOutputTokens: 256,
+  });
+
+  if (!result.ok) {
+    // La app registra result.reason, result.status y result.durationMs
+    return null;
+  }
+
+  // Validar result.data (unknown) antes de usarlo
+  return result.data;
+}
 ```
 
 ## Capa 3: Kit de servidor para apps propias (`cid/own-app/server/*`)
