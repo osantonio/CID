@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { ThemePreference, createThemeStore } from "../../theme.ts";
+import type { ThemePreference, createThemeStore } from "../../ui/theme/theme-store.ts";
 
 function isValidTheme(value: unknown): value is ThemePreference {
   return value === "light" || value === "dark" || value === "system";

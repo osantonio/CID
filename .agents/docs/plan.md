@@ -41,6 +41,13 @@
    - Verificación: el `README.md` nombra todos los sub-exports de `package.json` y ninguno más; `proyecto.md` describe las tres capas y qué no entra en cada una; la prueba de aislamiento de CSS sigue en verde.
    - Verificado el 2026-12-31 (CID `06a5c3e`, solo documentación, sin etiqueta; auditoría 1 sin errores ni observaciones): los 12 sub-exports de `package.json` están en el `README.md` y ninguno más; `proyecto.md` describe las tres capas; los ejemplos del `README.md` pasan `bunx tsc --noEmit`; y `bun test` en verde (`36 pass, 0 fail`), con la prueba de aislamiento de CSS, que falla sin `@source not` (`D-9.10`).
 
+### 2.3. CID preparada para crecer y conector de IA
+
+- [ ] 2.3.1 Ordenar `src/` y `tests/` en carpetas por función, cambiar los 18 nombres públicos que no dicen qué contienen y vigilar las tres capas con una prueba, según el capítulo 51 y `D-9.13`, sin cambiar el comportamiento. Sale como `v2.0.0`.
+   - Verificación: `bunx tsc --noEmit` (0 errores); `bun test` en verde, con la prueba de capas, que falla si una capa usa lo que no debe; los 34 nombres públicos apuntan a un archivo, están en el `README.md` y no queda ninguno anterior; CSS generado igual al de `v1.9.0`; e instalación limpia de `v2.0.0` sin React ni Elysia. Cada app se adapta en su propio plan: `Plan OID 1.2.5`, `Plan UID 9.3.5` y `Plan AUID 5.3.5`.
+- [ ] 2.3.2 Publicar `cid/server/openrouter`, el conector común con OpenRouter (`D-9.14`), en `v2.1.0`: envía texto, imágenes o PDF, pide una respuesta con campos fijos, corta al pasar el tope de tiempo, no reintenta y exige por defecto proveedores que no conservan lo enviado. Va después del 2.3.1.
+   - Verificación: `bunx tsc --noEmit` (0 errores); `bun test` en verde con respuestas simuladas, validando que la petición exige «sin retención» y un solo proveedor, que se corta al pasar el tope, que un error se detecta también cuando llega con `200`, y que nada de lo enviado, lo recibido ni la clave sale en los errores o registros; e instalación limpia de `v2.1.0` sin React ni Elysia.
+
 ## 3. Kit de app propia (OID y apps futuras)
 
 ### 3.1. Conector de servidor y UI de app propia

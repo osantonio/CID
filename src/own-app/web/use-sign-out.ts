@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { signOut, type SignOutScope } from "./auth-api.ts";
+import { signOut, type SignOutScope } from "./session-api.ts";
 
 export function useSignOut(onSignedOut: () => Promise<void>) {
   const [signingOutScope, setSigningOutScope] = useState<SignOutScope | null>(
